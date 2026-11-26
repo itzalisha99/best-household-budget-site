@@ -73,13 +73,14 @@ writeFileSync(
 // ---- My own hand-in note, written beside the dossier once it exists ----
 // This is a plain summary of what the checks above found, kept apart from dossier.json so the
 // dossier stays exactly what the vendored library writes. It records the household the site budgets
-// for, how much app went in, and each screenshot with the view it was taken of.
+// for, how much app went in, and each screenshot with the view it was taken of. It deliberately
+// carries no wall-clock time: a timestamp would make this file differ on every run, and the hand-in
+// has to come out byte-identical when the program is run twice.
 writeFileSync(
   join(out, 'handin-report.json'),
   JSON.stringify(
     {
       site: 'HomeLedger — household budget for the Alvarez household',
-      checkedAt: new Date().toISOString(),
       appFiles: appFiles.length,
       appBytes,
       screenshots: shotRows,
